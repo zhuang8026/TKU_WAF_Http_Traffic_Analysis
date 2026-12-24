@@ -1,0 +1,6 @@
+// 處理時間比較（被擋下 vs 沒被擋下的箱型圖，只跟著期間變）
+defineCard('boxp',{title:'處理時間比較（箱型圖）',
+render(R,el){const G=[[1,'被擋下',C.b],[0,'沒被擋下',C.n]].filter(g=>R.g[g[0]].length),[s,w,h]=svg(el.box,'處理時間箱型圖'),L=10,T=0,B=26,W=w-20,H=h-T-B,rh=H/2;for(const[t,l]of TK){const x=L+(t-LO)/(HI-LO)*W;E(s,'line',{x1:x,x2:x,y1:T,y2:T+H,stroke:C.line});E(s,'text',{x,y:h-6,'text-anchor':'middle'},l)}E(s,'line',{x1:L,x2:L+W,y1:T+H,y2:T+H,stroke:C.ax});
+ G.forEach(([b,n,c],i)=>{const a=R.g[b],q1=q(a,.25),m=q(a,.5),q3=q(a,.75),iq=(q3-q1)*1.5;let lo=a[0],hi=a.at(-1);for(const v of a)if(v>=q1-iq){lo=v;break}for(let k=a.length-1;k>=0;k--)if(a[k]<=q3+iq){hi=a[k];break}
+  const bh=Math.min(54,rh-46),y=i*rh+30,X=v=>lx(v,L,W),g=E(s,'g',{tabindex:0});E(g,'text',{x:L+2,y:y-10,class:'v'},n+'：中位數 '+ms(m));E(g,'line',{x1:X(lo),x2:X(hi),y1:y+bh/2,y2:y+bh/2,stroke:c,'stroke-width':2});for(const v of[lo,hi])E(g,'line',{x1:X(v),x2:X(v),y1:y+bh*.25,y2:y+bh*.75,stroke:c,'stroke-width':2});
+  E(g,'rect',{x:X(q1),y,width:Math.max(3,X(q3)-X(q1)),height:bh,rx:3,fill:c,'fill-opacity':.3,stroke:c,'stroke-width':2});E(g,'line',{x1:X(m),x2:X(m),y1:y,y2:y+bh,stroke:C.ink,'stroke-width':3.5});E(g,'rect',{x:L,y:y-26,width:W,height:bh+30,fill:'transparent'});hover(g,()=>[n+'（'+f0(a.length)+' 筆）','中位數 '+ms(m),'中間一半：'+ms(q1)+' ～ '+ms(q3)])})}});
